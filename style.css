@@ -1,22 +1,25 @@
 :root{color-scheme:dark}*{box-sizing:border-box;margin:0}
 html,body{height:100%;overflow:hidden}
 body{background:radial-gradient(circle at 50% 35%,#5e277a,#260a30 75%);color:#fbf3e4;font:15px/1.6 Lora,serif;text-align:center}
-canvas{display:block;touch-action:none}
+canvas{position:fixed;inset:0;display:block;touch-action:none}
 header{position:fixed;inset:calc(env(safe-area-inset-top,0px) + 12px) 8px auto;pointer-events:none}
-h1,h2{font:600 2.3rem/1.1 Caveat,cursive}
-#cover{position:fixed;inset:0;z-index:3;background:#260a30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity 1s,transform 1s}
+h1,h2{font:600 clamp(1.6rem,6.5vw,2.3rem)/1.1 Caveat,cursive}
+header p{font-size:clamp(.8rem,3.2vw,1rem);padding:0 6px}
+#cover{position:fixed;inset:0;z-index:3;background:#260a30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,2.2vh,18px);padding:12px;transition:opacity 1s,transform 1s}
 #cover.off{opacity:0;transform:scale(1.4);pointer-events:none}
-#cover svg{width:min(70vw,280px);fill:none;stroke:#ffd45c;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#cover svg{width:min(70vw,280px,34vh);fill:none;stroke:#ffd45c;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 #cover path{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 2.6s ease-in-out forwards}
 @keyframes dr{to{stroke-dashoffset:0}}
 button{background:#a01dd8;color:#fff;border:0;border-radius:99px;padding:11px 28px;font:inherit}
-#nm{display:flex;gap:6px}#nm span{display:grid;grid-template-columns:repeat(3,10px);grid-auto-rows:10px}
+#nm{display:flex;gap:clamp(4px,1.8vw,6px)}#nm span{display:grid;grid-template-columns:repeat(3,clamp(7px,2.6vw,10px));grid-auto-rows:clamp(7px,2.6vw,10px)}
 #nm b{border-radius:3px;box-shadow:inset 0 -3px 0 #0004,inset 0 0 0 3px #fff2;opacity:0;animation:blk .6s cubic-bezier(.2,1.6,.4,1) forwards}
 @keyframes blk{from{opacity:0;transform:translateY(-60px) rotate(90deg)}to{opacity:1}}
-dialog{margin:auto;width:min(86vw,360px);max-height:90vh;border:0;border-radius:16px;padding:14px;background:#fbf3e4;color:#2a1d1d}
+dialog{margin:auto;width:min(86vw,360px);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow-y:auto;border:0;border-radius:16px;padding:14px;background:#fbf3e4;color:#2a1d1d}
 dialog[open]{animation:in .7s cubic-bezier(.2,1.4,.4,1)}
 @keyframes in{from{opacity:0;transform:translateY(60px) scale(.6) rotate(-5deg)}}
 dialog::backdrop{background:#050a1acc}
-dialog img{display:block;max-width:100%;max-height:54vh;margin:0 auto 10px}#x{font:600 1.35rem/1.3 Caveat,cursive}
+dialog img{display:block;max-width:100%;max-height:min(54vh,320px);margin:0 auto 10px}#x{font:600 clamp(1.1rem,4vw,1.35rem)/1.3 Caveat,cursive}
 h2{color:#941bbf}#x span{opacity:0;animation:w .6s forwards}@keyframes w{to{opacity:1}}
-dialog button{margin-top:12px}
+dialog button{margin-top:12px;cursor:pointer}
+#go{cursor:pointer}
+@media (max-height:520px){#cover svg{width:min(40vw,120px,30vh)}#nm span{grid-template-columns:repeat(3,7px);grid-auto-rows:7px}#nm{gap:4px}button{padding:8px 20px}dialog img{max-height:32vh}}

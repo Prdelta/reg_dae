@@ -3,8 +3,8 @@ const CARTA="Maribel: tengo pocas fotos contigo, así que completé el árbol co
 const T=THREE,V=(x,y,z)=>new T.Vector3(x,y,z),R=Math.random;
 const S=new T.Scene(),cam=new T.PerspectiveCamera(45,1,.1,100),r=new T.WebGLRenderer({antialias:true,alpha:true});
 r.setPixelRatio(Math.min(devicePixelRatio,2));document.body.append(r.domElement);
-function size(){r.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.position.set(0,1,Math.max(12,7/cam.aspect));cam.lookAt(0,.3,0);cam.updateProjectionMatrix()}
-addEventListener("resize",size);size();
+function size(){r.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;const t=Math.tan(cam.fov*Math.PI/360);cam.position.set(0,1,Math.max(12,4.1/(t*cam.aspect)));cam.lookAt(0,.3,0);cam.updateProjectionMatrix()}
+addEventListener("resize",size);visualViewport?.addEventListener("resize",size);size();
 S.add(new T.HemisphereLight(0xeccfff,0x203018,.85));const sun=new T.DirectionalLight(0xfff0d0,.7);sun.position.set(4,6,8);S.add(sun);
 const G=new T.Group();S.add(G);
 const mesh=(g,c,p=G,e=0)=>{const m=new T.Mesh(g,new T.MeshStandardMaterial({color:c,emissive:e,roughness:.6,flatShading:true}));p.add(m);return m};
